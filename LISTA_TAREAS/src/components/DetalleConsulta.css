@@ -1,0 +1,254 @@
+
+.consulta-panel {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+}
+
+.consulta-cargando {
+  padding: 50px;
+  text-align: center;
+  color: #64748b;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.consulta-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.consulta-encabezado h2 {
+  color: #1e293b;
+  margin: 5px 0;
+  font-size: 25px;
+}
+
+.consulta-encabezado p {
+  color: #64748b;
+  margin: 0;
+  font-size: 14px;
+}
+
+.consulta-subtitulo {
+  color: #2563eb;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.consulta-estado {
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.consulta-estado.pendiente {
+  color: #a16207;
+  background: #fef3c7;
+}
+
+.consulta-seccion {
+  border-top: 1px solid #e2e8f0;
+  padding: 24px 0;
+}
+
+.consulta-seccion h3 {
+  color: #1e293b;
+  font-size: 17px;
+  margin: 0 0 20px;
+}
+
+.consulta-datos-paciente {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px;
+  background: #f8fafc;
+  border-radius: 9px;
+}
+
+.consulta-datos-paciente div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.consulta-datos-paciente label,
+.consulta-campo label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.consulta-datos-paciente strong {
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.consulta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.consulta-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.consulta-campo input,
+.consulta-campo textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #1e293b;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.consulta-campo input:focus,
+.consulta-campo textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.consulta-campo input[readonly] {
+  background: #f1f5f9;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+.consulta-campo textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.consulta-firma-info {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  padding: 18px;
+  margin-top: 10px;
+}
+
+.consulta-firma-info strong {
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.consulta-firma-info p {
+  color: #475569;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+.consulta-firma-info span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.consulta-acciones {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 22px;
+}
+
+.consulta-acciones button,
+.consulta-btn-secundario {
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.consulta-acciones button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.consulta-btn-cancelar {
+  color: #475569;
+  background: #f1f5f9;
+}
+
+.consulta-btn-cancelar:hover {
+  background: #e2e8f0;
+}
+
+.consulta-btn-pendiente {
+  color: #1d4ed8;
+  background: #eff6ff;
+}
+
+.consulta-btn-pendiente:hover {
+  background: #dbeafe;
+}
+
+.consulta-btn-finalizar {
+  color: #ffffff;
+  background: #2563eb;
+}
+
+.consulta-btn-finalizar:hover {
+  background: #1d4ed8;
+}
+
+.consulta-btn-secundario {
+  background: #2563eb;
+  color: white;
+}
+
+.consulta-error {
+  padding: 13px;
+  margin: 15px 0;
+  border-radius: 7px;
+  color: #b91c1c;
+  background: #fef2f2;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .consulta-panel {
+    padding: 17px;
+  }
+
+  .consulta-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .consulta-grid,
+  .consulta-datos-paciente {
+    grid-template-columns: 1fr;
+  }
+
+  .consulta-acciones {
+    flex-direction: column;
+  }
+
+  .consulta-acciones button {
+    width: 100%;
+  }
+}

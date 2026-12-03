@@ -1,0 +1,585 @@
+
+/* =====================================
+   SECCION GENERAL
+===================================== */
+
+.usuarios-section {
+  width: 100%;
+}
+
+.usuarios-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.usuarios-header h2 {
+  font-size: 18px;
+  color: #1e293b;
+  margin: 0 0 7px;
+}
+
+.usuarios-header p {
+  font-size: 13px;
+  color: #8492a6;
+  margin: 0;
+}
+
+.usuarios-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #eff6ff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  color: #2563eb;
+}
+
+.usuarios-total strong {
+  font-size: 23px;
+}
+
+.usuarios-total span {
+  font-size: 11px;
+}
+
+
+/* =====================================
+   CONTENIDO PRINCIPAL
+===================================== */
+
+.usuarios-contenido {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.usuarios-contenido h2 {
+  font-size: 22px;
+  color: #1e293b;
+  margin: 0 0 20px;
+}
+
+
+/* =====================================
+   TITULO Y BOTON AGREGAR
+===================================== */
+
+.usuarios-titulo-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.usuarios-titulo-fila h2 {
+  margin: 0 0 6px;
+}
+
+.usuarios-titulo-fila p {
+  margin: 0;
+  color: #8492a6;
+  font-size: 13px;
+}
+
+.btn-agregar-usuario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.btn-agregar-usuario:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.btn-agregar-usuario span {
+  font-size: 21px;
+  line-height: 14px;
+}
+
+
+/* =====================================
+   MENSAJE DE EXITO
+===================================== */
+
+.usuarios-exito {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+  padding: 13px 15px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+
+/* =====================================
+   BUSCADOR Y CONTROLES
+===================================== */
+
+.usuarios-controles {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.usuarios-controles input {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  padding: 0 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 13px;
+  outline: none;
+}
+
+.usuarios-controles input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.btn-recargar {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-recargar:hover {
+  background: #1d4ed8;
+}
+
+.btn-recargar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =====================================
+   TABLA DE USUARIOS
+===================================== */
+
+.usuarios-tabla-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.usuarios-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: #334155;
+  text-align: left;
+}
+
+.usuarios-tabla thead {
+  background: #f1f5f9;
+}
+
+.usuarios-tabla th {
+  padding: 15px 13px;
+  font-weight: 700;
+  color: #475569;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.usuarios-tabla td {
+  padding: 15px 13px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.usuarios-tabla tbody tr:hover {
+  background: #f8fafc;
+}
+
+.usuario-nombre {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+
+/* =====================================
+   ETIQUETAS DE ROLES
+===================================== */
+
+.rol-badge {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.rol-admin {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.rol-doctor {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.rol-recepcion {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.rol-default {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+
+/* =====================================
+   MENSAJES Y PIE DE TABLA
+===================================== */
+
+.usuarios-pie {
+  margin-top: 15px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.usuarios-mensaje {
+  text-align: center;
+  color: #64748b;
+  padding: 30px;
+}
+
+.usuarios-error {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 7px;
+  margin-bottom: 15px;
+  font-size: 13px;
+}
+
+.usuarios-vacio {
+  text-align: center;
+  padding: 30px !important;
+  color: #94a3b8;
+}
+
+
+/* =====================================
+   MODAL
+===================================== */
+
+.modal-usuarios-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+.modal-usuarios {
+  background: white;
+  width: 100%;
+  max-width: 550px;
+  border-radius: 15px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  animation: aparecerModal 0.2s ease-out;
+  overflow: hidden;
+}
+
+@keyframes aparecerModal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* =====================================
+   CABECERA DEL MODAL
+===================================== */
+
+.modal-usuarios-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 25px 27px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modal-usuarios-header h2 {
+  color: #1e293b;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.modal-usuarios-header p {
+  color: #8492a6;
+  font-size: 13px;
+  margin: 0;
+}
+
+.btn-cerrar-modal {
+  background: #f1f5f9;
+  border: none;
+  color: #64748b;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  font-size: 23px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.btn-cerrar-modal:hover {
+  background: #e2e8f0;
+}
+
+.btn-cerrar-modal:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =====================================
+   FORMULARIO DEL MODAL
+===================================== */
+
+.form-usuario {
+  padding: 25px 27px;
+}
+
+.form-usuario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 19px;
+}
+
+.campo-usuario {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-completo {
+  grid-column: 1 / -1;
+}
+
+.campo-usuario label {
+  font-size: 13px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.campo-usuario input,
+.campo-usuario select {
+  width: 100%;
+  height: 43px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  color: #334155;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.campo-usuario input:focus,
+.campo-usuario select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.campo-usuario input::placeholder {
+  color: #a0aec0;
+}
+
+
+/* =====================================
+   AVISO DE INVITACION
+===================================== */
+
+.aviso-invitacion {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 14px;
+  border-radius: 9px;
+  margin-top: 23px;
+  margin-bottom: 20px;
+}
+
+.aviso-icono {
+  font-size: 20px;
+  color: #2563eb;
+}
+
+.aviso-invitacion strong {
+  display: block;
+  font-size: 13px;
+  color: #1e40af;
+  margin-bottom: 5px;
+}
+
+.aviso-invitacion p {
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+
+/* =====================================
+   BOTONES DEL MODAL
+===================================== */
+
+.modal-usuarios-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.btn-cancelar-modal,
+.btn-guardar-usuario {
+  height: 42px;
+  padding: 0 19px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-cancelar-modal {
+  background: white;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+}
+
+.btn-cancelar-modal:hover {
+  background: #f8fafc;
+}
+
+.btn-guardar-usuario {
+  background: #2563eb;
+  border: none;
+  color: white;
+}
+
+.btn-guardar-usuario:hover {
+  background: #1d4ed8;
+}
+
+.btn-guardar-usuario:disabled,
+.btn-cancelar-modal:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+
+  .usuarios-header {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .usuarios-controles {
+    flex-direction: column;
+  }
+
+  .btn-recargar {
+    height: 40px;
+  }
+
+  .usuarios-contenido {
+    padding: 14px;
+  }
+
+  .usuarios-titulo-fila {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-agregar-usuario {
+    width: 100%;
+  }
+
+  .modal-usuarios-overlay {
+    align-items: flex-start;
+    padding: 12px;
+  }
+
+  .modal-usuarios {
+    margin: auto 0;
+  }
+
+  .modal-usuarios-header {
+    padding: 20px;
+  }
+
+  .form-usuario {
+    padding: 20px;
+  }
+
+  .form-usuario-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .campo-completo {
+    grid-column: auto;
+  }
+
+  .modal-usuarios-acciones {
+    flex-direction: column-reverse;
+  }
+
+  .btn-cancelar-modal,
+  .btn-guardar-usuario {
+    width: 100%;
+  }
+
+}

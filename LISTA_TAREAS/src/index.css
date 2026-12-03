@@ -1,0 +1,151 @@
+.titulo{
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.input-nombre{
+  display: block;
+  margin: 0 auto;
+  padding: 8px;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.input-apellido{
+  display: block;
+  margin: 0 auto;
+  padding: 8px;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.input-edad{
+  display: block;
+  margin: 0 auto;
+  padding: 8px;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  display: block;
+  margin: 0 auto;
+  padding: 8px 16px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+} 
+.btn:hover {
+  background-color: #0056b3;
+}
+.btn.btn-primary.btnNuevoPaciente {
+  background-color: #007bff;
+  color: #fff;
+  margin:0px;
+  justify-content: center;
+}
+.input-busqueda{
+  display: block;
+  /* margin: 0 auto; */
+  padding: 8px;
+  width: 200px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  margin:0px;
+}
+
+.busqueda-agregar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.tabla-ul {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  width: fit-content;
+}
+
+.fila {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #eee;
+}
+
+.fila.encabezado {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+.fila li {
+  padding: 8px 16px;
+  width: 100px; /* Ajusta el ancho de cada celda */
+  box-sizing: border-box;
+}
+
+.btn.btn-primary {
+  background-color: #007bff;
+  color: #fff;
+}.btn.btn-primary:hover {
+  background-color: #0056b3;
+
+}
+.btn.btn-primary.botonesinicio {
+  background-color: #002397;
+  width: 120px;
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: bold;
+  position: in-line-block;
+  margin: 0px;
+}
+.navegacion {
+  display: flex;
+  justify-content: left;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.btn.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+}
+.btn.btn-editar {
+  background-color: #42a052;
+  color: #fff;
+}
+
+.contenedor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.usuario {
+  border: 1px solid #ccc;
+  padding: 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+.usuario-nombre {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+.usuario-email,
+.usuario-city {
+  margin: 4px 0;
+} 
