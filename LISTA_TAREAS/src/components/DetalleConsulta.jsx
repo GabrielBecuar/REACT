@@ -1,9 +1,7 @@
-
 import { useEffect, useState } from 'react';
 import { supabase } from '../../utils/supabase.ts';
 import './DetalleConsulta.css';
 import logo from '../img/Logo.png';
-
 const formularioInicial = {
   Peso: '',
   Altura: '',
@@ -30,7 +28,7 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState('');
 
-  const imprimirConsulta = () => {
+    const imprimirConsulta = () => {
     window.print();
   };
 
@@ -120,7 +118,6 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
     cargarDatos();
 
   }, [paciente.id, usuario.auth_uid]);
-  
 
   // ==================================
   // MANEJAR CAMPOS
@@ -282,7 +279,7 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
 
   return (
 
-    <div className="consulta-panel">
+   <div className="consulta-panel">
 
       {/* ENCABEZADO */}
 
@@ -330,7 +327,7 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
     <p>Documento de atención médica</p>
   </div>
 
-</div>
+      </div>
 
       {/* INFORMACIÓN DEL PACIENTE */}
 
@@ -555,7 +552,7 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
 
           </div>
 
-          <div className="consulta-firmas">
+         <div className="consulta-firmas">
             <h3>Firmas de conformidad</h3>
             <p>
               Las firmas deberán realizarse físicamente en el documento impreso.
@@ -591,33 +588,33 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
         {/* ACCIONES */}
 
         <div className="consulta-acciones no-imprimir">
-        <button
-          type="button"
-          className="consulta-btn-cancelar"
-          onClick={cancelarConsulta}
-          disabled={guardando}
-        >
-          Cancelar
-        </button>
+          <button
+            type="button"
+            className="consulta-btn-cancelar"
+            onClick={cancelarConsulta}
+            disabled={guardando}
+          >
+            Cancelar
+          </button>
 
-        <button
+          <button
           type="button"
-          className="consulta-btn-secundario"
+          className="consulta-btn-secundario consulta-btn-imprimir"
           onClick={imprimirConsulta}
         >
           Imprimir consulta
         </button>
 
-        <button
-          type="button"
-          className="consulta-btn-finalizar"
-          onClick={finalizarConsulta}
-          disabled={guardando}
-        >
-          {guardando ? 'Finalizando...' : 'Finalizar consulta'}
-        </button>
+          <button
+            type="button"
+            className="consulta-btn-finalizar"
+            onClick={() => guardarConsulta(true)}
+            disabled={guardando}
+          >
+            {guardando ? 'Procesando...' : 'Finalizar consulta'}
+          </button>
 
-      </div>
+        </div>
 
       </form>
 

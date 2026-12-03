@@ -172,8 +172,7 @@
   padding-top: 22px;
 }
 
-.consulta-acciones button,
-.consulta-btn-secundario {
+.consulta-acciones button,.consulta-btn-secundario {
   border: none;
   border-radius: 7px;
   padding: 12px 18px;
@@ -182,6 +181,8 @@
   cursor: pointer;
   transition: background 0.2s;
 }
+
+
 
 .consulta-acciones button:disabled {
   opacity: 0.6;
