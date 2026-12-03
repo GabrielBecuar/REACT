@@ -656,9 +656,7 @@ const pacientesFiltrados = pacientes.filter(p => {
             ) : (
 
               <div className="tabla-contenedor">
-
                 <table className="tabla-pacientes">
-
                   <thead>
                     <tr>
                       <th>Paciente</th>
@@ -667,12 +665,15 @@ const pacientesFiltrados = pacientes.filter(p => {
                       <th>Fecha de cita</th>
                       <th>Hora</th>
 
-                      {(pestanaPacientes === "pendientes" && rolUsuario === "admin" || pestanaPacientes === "pendientes" &&  rolUsuario === "recepcion") && (
-                        <>
+                      {pestanaPacientes === "pendientes" &&
+                        ["admin", "recepcion"].includes(rolUsuario) && (
                           <th>Acciones</th>
+                        )}
+
+                      {pestanaPacientes === "pendientes" &&
+                        ["admin", "recepcion", "doctor"].includes(rolUsuario) && (
                           <th>Cancelar</th>
-                        </>
-                      )}
+                        )}
                     </tr>
                   </thead>
                   <tbody>

@@ -21,6 +21,7 @@ function Usuarios() {
   const [correo, setCorreo] = useState("");
   const [ciudad, setCiudad] = useState("");
   const [tipoUsuario, setTipoUsuario] = useState("doctor");
+  const [cedula, setCedula] = useState("");
 
 
   // CONSULTAR USUARIOS
@@ -38,7 +39,8 @@ function Usuarios() {
         Apellido,
         Tipo_Usuario,
         Correo,
-        Ciudad
+        Ciudad,
+        Cedula
       `)
       .order('Nombre', { ascending: true });
 
@@ -70,7 +72,7 @@ function Usuarios() {
     setCorreo("");
     setCiudad("");
     setTipoUsuario("doctor");
-
+    setCedula("");
   };
 
 
@@ -116,6 +118,10 @@ function Usuarios() {
       return;
 
     }
+    if (tipoUsuario === "doctor" && !cedula.trim()) {
+      setError("La cédula profesional es obligatoria para los doctores.");
+      return;
+    }
 
     setRegistrando(true);
 
@@ -130,10 +136,13 @@ function Usuarios() {
             apellido: apellido.trim(),
             correo: correo.trim().toLowerCase(),
             ciudad: ciudad.trim(),
-            tipoUsuario: tipoUsuario
+            tipoUsuario: tipoUsuario,
+            cedula: tipoUsuario === "doctor" ? cedula.trim() : null
           }
         }
       );
+
+      
 
       if (error) {
 
@@ -337,6 +346,7 @@ function Usuarios() {
                   <th>Correo electrónico</th>
                   <th>Tipo de usuario</th>
                   <th>Ciudad</th>
+                  <th>Cédula profesional</th>
                 </tr>
               </thead>
 
@@ -369,7 +379,11 @@ function Usuarios() {
                       <td>
                         {u.Ciudad || 'No especificada'}
                       </td>
-
+                      <td>
+                        {u.Tipo_Usuario?.toLowerCase() === "doctor"
+                          ? u.Cedula || "No registrada"
+                          : "—"}
+                      </td>
                     </tr>
 
                   ))
@@ -377,7 +391,7 @@ function Usuarios() {
                 ) : (
 
                   <tr>
-                    <td colSpan="5" className="usuarios-vacio">
+                    <td colSpan="6" className="usuarios-vacio">
                       No se encontraron usuarios.
                     </td>
                   </tr>
@@ -533,9 +547,25 @@ function Usuarios() {
                   </select>
 
                 </div>
+                
+                {tipoUsuario === "doctor" && (
+                <div className="campo-usuario campo-completo">
+                  <label>Cédula profesional</label>
 
-              </div>
+                  <input
+                    type="text"
+                    placeholder="Ingresa la cédula profesional"
+                    value={cedula}
+                    onChange={e => setCedula(e.target.value)}
+                    required
+                  />
 
+                  <small>
+                    Este dato se utilizará en los registros de consulta médica.
+                  </small>
+                </div>
+              )}
+            </div>
 
               <div className="aviso-invitacion">
 

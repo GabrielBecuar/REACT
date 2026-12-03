@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '../../utils/supabase.ts';
 import './DetalleConsulta.css';
+import logo from '../img/Logo.png';
 
 const formularioInicial = {
   Peso: '',
@@ -28,6 +29,10 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
   const [cargando, setCargando] = useState(true);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState('');
+
+  const imprimirConsulta = () => {
+    window.print();
+  };
 
   const rol = (
     usuario.rol || usuario.Tipo_Usuario || ''
@@ -115,6 +120,7 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
     cargarDatos();
 
   }, [paciente.id, usuario.auth_uid]);
+  
 
   // ==================================
   // MANEJAR CAMPOS
@@ -280,25 +286,51 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
 
       {/* ENCABEZADO */}
 
-      <div className="consulta-encabezado">
+      {/* ENCABEZADO */}
 
-        <div>
-          <span className="consulta-subtitulo">
-            EXPEDIENTE CLÍNICO
-          </span>
+<div className="consulta-encabezado no-imprimir">
 
-          <h2>Consulta médica</h2>
+  <div>
+    <span className="consulta-subtitulo">
+      EXPEDIENTE CLÍNICO
+    </span>
 
-          <p>
-            Registro de atención del paciente
-          </p>
-        </div>
+    <h2>Consulta médica</h2>
 
-        <span className="consulta-estado pendiente">
-          {consultaExistente ? 'Consulta pendiente' : 'Nueva consulta'}
-        </span>
+    <p>Registro de atención del paciente</p>
+  </div>
 
-      </div>
+  <div className="consulta-encabezado-derecha">
+
+    <span className="consulta-estado pendiente">
+      {consultaExistente ? 'Consulta pendiente' : 'Nueva consulta'}
+    </span>
+
+    <button
+      type="button"
+      className="consulta-btn-imprimir"
+      onClick={imprimirConsulta}
+    >
+      Imprimir consulta
+    </button>
+
+  </div>
+
+</div>
+
+{/* ENCABEZADO EXCLUSIVO PARA IMPRESIÓN */}
+
+<div className="consulta-impresion-encabezado">
+
+  <img src={logo} alt="Clínica Integral" />
+
+  <div>
+    <h1>Clínica Integral</h1>
+    <h2>Expediente de consulta médica</h2>
+    <p>Documento de atención médica</p>
+  </div>
+
+</div>
 
       {/* INFORMACIÓN DEL PACIENTE */}
 
@@ -523,55 +555,69 @@ function DetalleConsulta({ paciente, usuario, onVolver, onActualizar }) {
 
           </div>
 
-          <div className="consulta-firma-info">
-            <strong>Firma del médico y del paciente</strong>
+          <div className="consulta-firmas">
+            <h3>Firmas de conformidad</h3>
             <p>
-              El documento de consulta podrá imprimirse para
-              obtener las firmas físicas correspondientes.
+              Las firmas deberán realizarse físicamente en el documento impreso.
             </p>
-            <span>La generación del PDF se implementará en una siguiente etapa.</span>
+
+            <div className="consulta-firmas-grid">
+
+              <div className="consulta-firma">
+                <div className="consulta-linea-firma"></div>
+                <strong>{nombreMedico || 'Médico tratante'}</strong>
+                <span>Médico tratante</span>
+                <span>Cédula profesional: {cedula || 'No registrada'}</span>
+              </div>
+
+              <div className="consulta-firma">
+                <div className="consulta-linea-firma"></div>
+                <strong>{paciente.name} {paciente.lastname}</strong>
+                <span>Firma del paciente o responsable</span>
+              </div>
+
+            </div>
+
           </div>
 
         </section>
 
         {error && (
-          <div className="consulta-error">
+          <div className="consulta-error no-imprimir">
             {error}
           </div>
         )}
 
         {/* ACCIONES */}
 
-        <div className="consulta-acciones">
+        <div className="consulta-acciones no-imprimir">
+        <button
+          type="button"
+          className="consulta-btn-cancelar"
+          onClick={cancelarConsulta}
+          disabled={guardando}
+        >
+          Cancelar
+        </button>
 
-          <button
-            type="button"
-            className="consulta-btn-cancelar"
-            onClick={cancelarConsulta}
-            disabled={guardando}
-          >
-            Cancelar
-          </button>
+        <button
+          type="button"
+          className="consulta-btn-secundario"
+          onClick={imprimirConsulta}
+        >
+          Imprimir consulta
+        </button>
 
-          <button
-            type="button"
-            className="consulta-btn-pendiente"
-            onClick={() => guardarConsulta(false)}
-            disabled={guardando}
-          >
-            {guardando ? 'Guardando...' : 'Guardar pendiente'}
-          </button>
+        <button
+          type="button"
+          className="consulta-btn-finalizar"
+          onClick={finalizarConsulta}
+          disabled={guardando}
+        >
+          {guardando ? 'Finalizando...' : 'Finalizar consulta'}
+        </button>
 
-          <button
-            type="button"
-            className="consulta-btn-finalizar"
-            onClick={() => guardarConsulta(true)}
-            disabled={guardando}
-          >
-            {guardando ? 'Procesando...' : 'Finalizar consulta'}
-          </button>
-
-        </div>
+      </div>
 
       </form>
 

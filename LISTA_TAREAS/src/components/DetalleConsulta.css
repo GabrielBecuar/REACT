@@ -252,3 +252,212 @@
     width: 100%;
   }
 }
+
+/* ==================================
+   BOTÓN DE IMPRESIÓN
+================================== */
+
+.consulta-encabezado-derecha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.consulta-btn-imprimir {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  background: #0f766e;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.consulta-btn-imprimir:hover {
+  background: #115e59;
+}
+
+/* ==================================
+   ENCABEZADO PARA IMPRESIÓN
+================================== */
+
+.consulta-impresion-encabezado {
+  display: none;
+}
+
+/* ==================================
+   FIRMAS
+================================== */
+
+.consulta-firmas {
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 22px;
+  margin-top: 20px;
+  background: #f8fafc;
+}
+
+.consulta-firmas h3 {
+  margin: 0 0 8px;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.consulta-firmas p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 35px;
+}
+
+.consulta-firmas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 50px;
+}
+
+.consulta-firma {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.consulta-linea-firma {
+  width: 100%;
+  max-width: 280px;
+  border-top: 1px solid #334155;
+  margin-bottom: 8px;
+  margin-top: 25px;
+}
+
+.consulta-firma strong {
+  font-size: 13px;
+  color: #1e293b;
+}
+
+.consulta-firma span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+/* ==================================
+   CONFIGURACIÓN DE IMPRESIÓN
+================================== */
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+
+  body {
+    background: white !important;
+    color: #000 !important;
+  }
+
+  .no-imprimir {
+    display: none !important;
+  }
+
+  .consulta-panel {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: white;
+  }
+
+  .consulta-impresion-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #0f766e;
+  }
+
+  .consulta-impresion-encabezado img {
+    width: 105px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .consulta-impresion-encabezado h1 {
+    margin: 0 0 5px;
+    font-size: 22px;
+    color: #0f766e;
+  }
+
+  .consulta-impresion-encabezado h2 {
+    margin: 0;
+    font-size: 16px;
+    color: #1e293b;
+  }
+
+  .consulta-impresion-encabezado p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    color: #64748b;
+  }
+
+  .consulta-seccion {
+    padding: 15px 0;
+    break-inside: auto;
+  }
+
+  .consulta-seccion h3 {
+    color: #0f766e;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 7px;
+  }
+
+  .consulta-datos-paciente {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+    padding: 14px;
+  }
+
+  .consulta-campo {
+    break-inside: avoid;
+  }
+
+  .consulta-campo input,
+  .consulta-campo textarea {
+    border: 1px solid #cbd5e1;
+    background: white !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    resize: none;
+    overflow: visible;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .consulta-firmas {
+    background: white !important;
+    border: 1px solid #cbd5e1;
+    break-inside: avoid;
+    margin-top: 25px;
+  }
+
+  .consulta-firmas-grid {
+    gap: 45px;
+  }
+
+  .consulta-linea-firma {
+    margin-top: 45px;
+  }
+
+  .consulta-estado {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+}
