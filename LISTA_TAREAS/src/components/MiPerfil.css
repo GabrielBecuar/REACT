@@ -1,0 +1,528 @@
+.perfil-contenedor {
+  width: 100%;
+  padding: 10px 5px 30px;
+  color: #263238;
+}
+
+.perfil-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.perfil-encabezado h2 {
+  margin: 0 0 6px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.perfil-encabezado p {
+  margin: 0;
+  color: #718096;
+  font-size: 14px;
+}
+
+.perfil-avatar {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eee8ff;
+  color: #7045c5;
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.perfil-tarjeta {
+  background: #fff;
+  border: 1px solid #e8eaf0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(30, 41, 59, 0.04);
+}
+
+.perfil-tarjeta-encabezado {
+  margin-bottom: 22px;
+}
+
+.perfil-tarjeta-encabezado h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.perfil-tarjeta-encabezado p {
+  margin: 0;
+  color: #718096;
+  font-size: 13px;
+}
+
+.perfil-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.perfil-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.perfil-campo-completo {
+  grid-column: 1 / -1;
+}
+
+.perfil-campo label {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.perfil-campo input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #dce1e8;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #263238;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.perfil-campo input:focus {
+  border-color: #805ad5;
+  box-shadow: 0 0 0 3px rgba(128, 90, 213, 0.12);
+}
+
+.perfil-campo input:disabled {
+  background: #f4f5f7;
+  color: #7b8491;
+  cursor: not-allowed;
+}
+
+.perfil-campo small {
+  color: #87909d;
+  font-size: 11px;
+}
+
+.perfil-acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.perfil-acciones button {
+  min-height: 40px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #7045c5;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.perfil-acciones button:hover {
+  background: #5c35ad;
+}
+
+.perfil-acciones button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.perfil-mensaje {
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.perfil-mensaje.exito {
+  background: #e8f7ee;
+  color: #247447;
+  border: 1px solid #c7ead4;
+}
+
+.perfil-mensaje.error {
+  background: #fff0f0;
+  color: #b83232;
+  border: 1px solid #f4cccc;
+}
+
+.perfil-cargando {
+  padding: 35px;
+  text-align: center;
+  color: #718096;
+}
+
+@media (max-width: 650px) {
+  .perfil-tarjeta {
+    padding: 18px;
+  }
+
+  .perfil-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .perfil-campo-completo {
+    grid-column: auto;
+  }
+
+  .perfil-encabezado h2 {
+    font-size: 22px;
+  }
+}
+
+/* Fotografía de perfil */
+
+.perfil-foto-tarjeta {
+  margin-bottom: 22px;
+}
+
+.perfil-foto-contenido {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.perfil-foto {
+  width: 115px;
+  height: 115px;
+  min-width: 115px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee8ff;
+  color: #7045c5;
+  border: 3px solid #e5dcfa;
+  font-size: 34px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.perfil-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.perfil-foto-controles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.perfil-foto-controles small {
+  color: #87909d;
+  font-size: 12px;
+}
+
+.perfil-foto-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.perfil-foto-acciones button,
+.perfil-btn-secundario,
+.perfil-btn-cancelar,
+.perfil-btn-eliminar {
+  min-height: 38px;
+  padding: 9px 15px;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.perfil-foto-acciones button:first-child {
+  background: #7045c5;
+  color: #fff;
+}
+
+.perfil-foto-acciones button:first-child:hover {
+  background: #5c35ad;
+}
+
+.perfil-btn-secundario {
+  background: #eee8ff;
+  color: #7045c5;
+}
+
+.perfil-btn-secundario:hover {
+  background: #e2d7fa;
+}
+
+.perfil-btn-cancelar {
+  background: #f0f1f4;
+  color: #4b5563;
+}
+
+.perfil-btn-cancelar:hover {
+  background: #e2e4e9;
+}
+
+.perfil-btn-eliminar {
+  background: #fff0f0;
+  color: #b83232;
+}
+
+.perfil-btn-eliminar:hover {
+  background: #ffe0e0;
+}
+
+.perfil-foto-acciones button:disabled,
+.perfil-btn-eliminar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+  .perfil-foto-contenido {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .perfil-foto {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+  }
+}
+
+/* PREFERENCIAS DE APARIENCIA */
+
+.preferencias-seccion {
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.preferencias-encabezado h2 {
+  margin: 0 0 7px;
+  font-size: 19px;
+}
+
+.preferencias-encabezado p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 13px;
+}
+
+.preferencias-opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.preferencia-tema {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #263247;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preferencia-tema:hover {
+  border-color: #2563eb;
+  background: #f8fbff;
+}
+
+.preferencia-tema.seleccionado {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+}
+
+.preferencia-icono {
+  font-size: 25px;
+}
+
+.preferencia-tema div {
+  flex: 1;
+}
+
+.preferencia-tema strong {
+  font-size: 14px;
+}
+
+.preferencia-tema p {
+  margin: 5px 0 0;
+  color: #8490a3;
+  font-size: 12px;
+}
+
+.preferencia-check {
+  color: #2563eb;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .preferencias-opciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ========================================
+   MI PERFIL - TEMA OSCURO
+======================================== */
+
+/* Contenedor y encabezados */
+html[data-tema="oscuro"] .perfil-contenedor {
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .perfil-encabezado h2,
+html[data-tema="oscuro"] .perfil-tarjeta-encabezado h3,
+html[data-tema="oscuro"] .preferencias-encabezado h2 {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .perfil-encabezado p,
+html[data-tema="oscuro"] .perfil-tarjeta-encabezado p,
+html[data-tema="oscuro"] .preferencias-encabezado p {
+  color: #94a3b8;
+}
+
+/* Tarjetas */
+html[data-tema="oscuro"] .perfil-tarjeta {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Campos */
+html[data-tema="oscuro"] .perfil-campo label {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .perfil-campo input {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .perfil-campo input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .perfil-campo input:disabled {
+  background: #334155;
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .perfil-campo small,
+html[data-tema="oscuro"] .perfil-foto-controles small {
+  color: #94a3b8;
+}
+
+/* Fotografía */
+html[data-tema="oscuro"] .perfil-avatar,
+html[data-tema="oscuro"] .perfil-foto {
+  background: #312e4b;
+  color: #c4b5fd;
+  border-color: #4c4270;
+}
+
+/* Botones secundarios */
+html[data-tema="oscuro"] .perfil-btn-secundario {
+  background: #312e4b;
+  color: #c4b5fd;
+}
+
+html[data-tema="oscuro"] .perfil-btn-secundario:hover {
+  background: #433866;
+}
+
+html[data-tema="oscuro"] .perfil-btn-cancelar {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .perfil-btn-cancelar:hover {
+  background: #475569;
+}
+
+/* Preferencias de apariencia */
+html[data-tema="oscuro"] .preferencias-seccion {
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .preferencia-tema {
+  background: #0f172a;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .preferencia-tema:hover {
+  background: #273449;
+  border-color: #60a5fa;
+}
+
+html[data-tema="oscuro"] .preferencia-tema.seleccionado {
+  background: #1e3a5f;
+  border-color: #3b82f6;
+}
+
+html[data-tema="oscuro"] .preferencia-tema p {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .preferencia-check {
+  color: #60a5fa;
+}
+
+/* Mensajes */
+html[data-tema="oscuro"] .perfil-mensaje.exito {
+  background: #123b2a;
+  color: #86efac;
+  border-color: #166534;
+}
+
+html[data-tema="oscuro"] .perfil-mensaje.error {
+  background: #451a24;
+  color: #fda4af;
+  border-color: #9f1239;
+}
+
+html[data-tema="oscuro"] .perfil-cargando {
+  color: #94a3b8;
+}
+
+/* Transiciones */
+.perfil-tarjeta,
+.preferencia-tema,
+.perfil-campo input,
+.perfil-avatar,
+.perfil-foto {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}

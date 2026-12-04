@@ -583,3 +583,200 @@
   }
 
 }
+
+
+/* =====================================
+   USUARIOS - TEMA OSCURO
+===================================== */
+
+/* ENCABEZADO */
+html[data-tema="oscuro"] .usuarios-header h2,
+html[data-tema="oscuro"] .usuarios-contenido h2 {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .usuarios-header p,
+html[data-tema="oscuro"] .usuarios-titulo-fila p {
+  color: #94a3b8;
+}
+
+/* CONTADOR */
+html[data-tema="oscuro"] .usuarios-total {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+/* CONTENIDO */
+html[data-tema="oscuro"] .usuarios-contenido {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* BUSCADOR */
+html[data-tema="oscuro"] .usuarios-controles input {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .usuarios-controles input::placeholder {
+  color: #94a3b8;
+}
+
+/* TABLA */
+html[data-tema="oscuro"] .usuarios-tabla {
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .usuarios-tabla thead {
+  background: #273449;
+}
+
+html[data-tema="oscuro"] .usuarios-tabla th {
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+html[data-tema="oscuro"] .usuarios-tabla td {
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .usuarios-tabla tbody tr:hover {
+  background: #273449;
+}
+
+html[data-tema="oscuro"] .usuario-nombre {
+  color: #f1f5f9;
+}
+
+/* ROLES: conservan sus colores distintivos */
+html[data-tema="oscuro"] .rol-admin {
+  background: #3b2b63;
+  color: #c4b5fd;
+}
+
+html[data-tema="oscuro"] .rol-doctor {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+html[data-tema="oscuro"] .rol-recepcion {
+  background: #16452f;
+  color: #86efac;
+}
+
+html[data-tema="oscuro"] .rol-default {
+  background: #334155;
+  color: #cbd5e1;
+}
+
+/* PIE Y MENSAJES */
+html[data-tema="oscuro"] .usuarios-pie,
+html[data-tema="oscuro"] .usuarios-mensaje {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .usuarios-vacio {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .usuarios-exito {
+  background: #123b2a;
+  color: #86efac;
+  border-color: #166534;
+}
+
+html[data-tema="oscuro"] .usuarios-error {
+  background: #451a24;
+  color: #fda4af;
+}
+
+/* MODAL */
+html[data-tema="oscuro"] .modal-usuarios {
+  background: #1e293b;
+}
+
+html[data-tema="oscuro"] .modal-usuarios-header {
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .modal-usuarios-header h2 {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .modal-usuarios-header p {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .btn-cerrar-modal {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .btn-cerrar-modal:hover {
+  background: #475569;
+}
+
+/* FORMULARIO */
+html[data-tema="oscuro"] .campo-usuario label {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .campo-usuario input,
+html[data-tema="oscuro"] .campo-usuario select {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .campo-usuario input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .campo-usuario select option {
+  background: #1e293b;
+  color: #f1f5f9;
+}
+
+/* AVISO DE INVITACIÓN */
+html[data-tema="oscuro"] .aviso-invitacion {
+  background: #1e3a5f;
+  border-color: #334e75;
+}
+
+html[data-tema="oscuro"] .aviso-invitacion strong {
+  color: #bfdbfe;
+}
+
+html[data-tema="oscuro"] .aviso-invitacion p {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .aviso-icono {
+  color: #60a5fa;
+}
+
+/* BOTONES SECUNDARIOS DEL MODAL */
+html[data-tema="oscuro"] .btn-cancelar-modal {
+  background: #334155;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .btn-cancelar-modal:hover {
+  background: #475569;
+}
+
+/* TRANSICIONES */
+.usuarios-contenido,
+.modal-usuarios,
+.usuarios-total,
+.usuarios-tabla,
+.usuarios-controles input {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+

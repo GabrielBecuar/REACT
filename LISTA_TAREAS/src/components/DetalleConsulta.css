@@ -462,3 +462,171 @@
   }
 
 }
+
+
+/* ========================================
+   DETALLE DE CONSULTA - TEMA OSCURO
+======================================== */
+
+/* PANEL Y CARGA */
+html[data-tema="oscuro"] .consulta-panel {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+html[data-tema="oscuro"] .consulta-cargando {
+  background: #1e293b;
+  color: #94a3b8;
+}
+
+/* ENCABEZADO */
+html[data-tema="oscuro"] .consulta-encabezado h2 {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .consulta-encabezado p {
+  color: #94a3b8;
+}
+
+/* SECCIONES */
+html[data-tema="oscuro"] .consulta-seccion {
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .consulta-seccion h3 {
+  color: #f1f5f9;
+}
+
+/* DATOS DEL PACIENTE */
+html[data-tema="oscuro"] .consulta-datos-paciente {
+  background: #0f172a;
+}
+
+html[data-tema="oscuro"] .consulta-datos-paciente label,
+html[data-tema="oscuro"] .consulta-campo label {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .consulta-datos-paciente strong {
+  color: #f1f5f9;
+}
+
+/* CAMPOS */
+html[data-tema="oscuro"] .consulta-campo input,
+html[data-tema="oscuro"] .consulta-campo textarea {
+  background: #0f172a;
+  border-color: #475569;
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .consulta-campo input:focus,
+html[data-tema="oscuro"] .consulta-campo textarea:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+html[data-tema="oscuro"] .consulta-campo input[readonly] {
+  background: #334155;
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+/* INFORMACIÓN DE FIRMA */
+html[data-tema="oscuro"] .consulta-firma-info {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+html[data-tema="oscuro"] .consulta-firma-info strong {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .consulta-firma-info p {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .consulta-firma-info span {
+  color: #94a3b8;
+}
+
+/* ACCIONES */
+html[data-tema="oscuro"] .consulta-acciones {
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .consulta-btn-cancelar {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .consulta-btn-cancelar:hover {
+  background: #475569;
+}
+
+html[data-tema="oscuro"] .consulta-btn-pendiente {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+html[data-tema="oscuro"] .consulta-btn-pendiente:hover {
+  background: #1e40af;
+  color: #dbeafe;
+}
+
+/* MENSAJES */
+html[data-tema="oscuro"] .consulta-error {
+  background: #451a24;
+  color: #fda4af;
+  border: 1px solid #7f1d1d;
+}
+
+/* FIRMAS */
+html[data-tema="oscuro"] .consulta-firmas {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+html[data-tema="oscuro"] .consulta-firmas h3 {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .consulta-firmas p {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .consulta-linea-firma {
+  border-color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .consulta-firma strong {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .consulta-firma span {
+  color: #94a3b8;
+}
+
+/* TRANSICIONES */
+.consulta-panel,
+.consulta-seccion,
+.consulta-datos-paciente,
+.consulta-campo input,
+.consulta-campo textarea,
+.consulta-firma-info,
+.consulta-firmas {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* LA IMPRESIÓN SIEMPRE CONSERVA SU DISEÑO CLARO */
+@media print {
+  html[data-tema="oscuro"] .consulta-panel,
+  html[data-tema="oscuro"] .consulta-cargando {
+    background: white !important;
+    color: #000 !important;
+  }
+}
+

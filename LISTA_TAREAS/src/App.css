@@ -809,3 +809,726 @@ body {
   cursor: not-allowed;
 }
 
+
+/* ========================================
+   NAVEGACIÓN LATERAL
+======================================== */
+
+.menu {
+  position: fixed;
+  top: 78px;
+  left: 0;
+  bottom: 0;
+  width: 235px;
+  margin: 0;
+  padding: 28px 15px;
+  background: #ffffff;
+  border-right: 1px solid #e8edf3;
+  border-bottom: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  z-index: 50;
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 8px;
+  border-bottom: none;
+  background: transparent;
+  color: #64748b;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu button span {
+  width: 20px;
+  margin: 0;
+  text-align: center;
+  font-size: 17px;
+}
+
+.menu button:hover {
+  background: #f1f5f9;
+  color: #2563eb;
+}
+
+.menu button.menu-activo {
+  background: #eff6ff;
+  color: #2563eb;
+  border-bottom: none;
+}
+
+.contenido {
+  max-width: none;
+  margin: 35px 35px 35px 270px;
+  padding: 0 25px;
+}
+
+/* ========================================
+   DASHBOARD
+======================================== */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dashboard-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.dashboard-encabezado h2 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  color: #1e293b;
+}
+
+.dashboard-encabezado p {
+  margin: 0;
+  color: #8490a3;
+  font-size: 13px;
+}
+
+.dashboard-encabezado > span {
+  color: #64748b;
+  font-size: 13px;
+  text-transform: capitalize;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 11px 15px;
+}
+
+.dashboard-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dashboard-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e7ebf1;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.dashboard-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.dashboard-icono.azul {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.dashboard-icono.verde {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.dashboard-icono.rojo {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.dashboard-icono.naranja {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.dashboard-tarjeta div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dashboard-tarjeta span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.dashboard-tarjeta strong {
+  color: #1e293b;
+  font-size: 25px;
+}
+
+.dashboard-panel {
+  background: #ffffff;
+  border: 1px solid #e7ebf1;
+  border-radius: 12px;
+  padding: 23px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.dashboard-panel-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.dashboard-panel-titulo h3 {
+  margin: 0 0 6px;
+  color: #1e293b;
+  font-size: 17px;
+}
+
+.dashboard-panel-titulo p {
+  margin: 0;
+  color: #94a0b1;
+  font-size: 12px;
+}
+
+.dashboard-panel-titulo button {
+  border: none;
+  background: transparent;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dashboard-panel-titulo button:hover {
+  text-decoration: underline;
+}
+
+.dashboard-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 190px;
+  color: #64748b;
+  text-align: center;
+}
+
+.dashboard-vacio > span {
+  color: #94a3b8;
+  font-size: 35px;
+}
+
+.dashboard-vacio strong {
+  color: #334155;
+  font-size: 14px;
+}
+
+.dashboard-vacio p {
+  margin: 0;
+  font-size: 12px;
+}
+
+.dashboard-tabla {
+  min-width: 550px;
+}
+
+/* ========================================
+   RESPONSIVE DASHBOARD Y MENÚ
+======================================== */
+
+@media (max-width: 1000px) {
+  .dashboard-tarjetas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .menu {
+    position: static;
+    width: auto;
+    padding: 10px;
+    margin: 0 12px 20px;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .menu button {
+    width: auto;
+    min-width: max-content;
+  }
+
+  .contenido {
+    margin: 25px auto;
+    padding: 0 12px;
+  }
+
+  .dashboard-tarjetas {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-panel {
+    padding: 16px;
+  }
+}
+
+
+/* ========================================
+   GRÁFICA SEMANAL DE CITAS
+======================================== */
+
+.dashboard-leyenda {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 10px 0 25px;
+}
+
+.dashboard-leyenda span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.dashboard-leyenda i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.leyenda-pendiente {
+  background: #3b82f6;
+}
+
+.leyenda-completada {
+  background: #16a34a;
+}
+
+.leyenda-cancelada {
+  background: #ef4444;
+}
+
+.grafica-citas {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 225px;
+  padding: 10px 5px 0;
+}
+
+.grafica-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+
+.grafica-barras {
+  width: 100%;
+  height: 165px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 4px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.barra-grupo {
+  width: 18%;
+  max-width: 24px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+.barra {
+  width: 100%;
+  min-height: 0;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.3s ease;
+}
+
+.barra.pendiente {
+  background: #3b82f6;
+}
+
+.barra.completada {
+  background: #16a34a;
+}
+
+.barra.cancelada {
+  background: #ef4444;
+}
+
+.grafica-total {
+  color: #334155;
+  font-size: 12px;
+}
+
+.grafica-etiqueta {
+  color: #64748b;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+@media (max-width: 600px) {
+  .grafica-citas {
+    gap: 5px;
+    overflow-x: auto;
+  }
+
+  .grafica-barras {
+    gap: 2px;
+  }
+
+  .barra-grupo {
+    width: 25%;
+  }
+
+  .dashboard-leyenda {
+    gap: 12px;
+  }
+}
+
+/* Tarjetas interactivas del Dashboard */
+
+.dashboard-tarjeta {
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.10);
+}
+
+.dashboard-tarjeta:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* Indicador de filtro activo */
+
+.filtro-activo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  margin: 15px 0;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  color: #1d4ed8;
+  font-size: 13px;
+}
+
+.filtro-activo button {
+  border: none;
+  background: transparent;
+  color: #1d4ed8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtro-activo button:hover {
+  text-decoration: underline;
+}
+
+.avatar-imagen {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* ========================================
+   TEMA OSCURO - CLÍNICA INTEGRAL
+======================================== */
+
+html[data-tema="oscuro"] body {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+/* ENCABEZADO */
+html[data-tema="oscuro"] .topbar {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+html[data-tema="oscuro"] .marca span,
+html[data-tema="oscuro"] .marca-texto span {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .btn-salir {
+  background: #334155;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+/* MENÚ LATERAL */
+html[data-tema="oscuro"] .menu {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .menu button {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .menu button:hover {
+  background: #334155;
+  color: #60a5fa;
+}
+
+html[data-tema="oscuro"] .menu button.menu-activo {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+/* TEXTOS */
+html[data-tema="oscuro"] .bienvenida h1,
+html[data-tema="oscuro"] .panel-titulo h2,
+html[data-tema="oscuro"] .dashboard-encabezado h2,
+html[data-tema="oscuro"] .dashboard-panel-titulo h3,
+html[data-tema="oscuro"] .dashboard-tarjeta strong,
+html[data-tema="oscuro"] .dashboard-vacio strong {
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .bienvenida p,
+html[data-tema="oscuro"] .panel-titulo p,
+html[data-tema="oscuro"] .dashboard-encabezado p,
+html[data-tema="oscuro"] .dashboard-panel-titulo p,
+html[data-tema="oscuro"] .dashboard-tarjeta span,
+html[data-tema="oscuro"] .dashboard-vacio {
+  color: #94a3b8;
+}
+
+/* PANELES Y TARJETAS */
+html[data-tema="oscuro"] .panel,
+html[data-tema="oscuro"] .dashboard-tarjeta,
+html[data-tema="oscuro"] .dashboard-panel {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+html[data-tema="oscuro"] .dashboard-encabezado > span {
+  background: #1e293b;
+  border-color: #334155;
+  color: #cbd5e1;
+}
+
+/* TABLAS */
+html[data-tema="oscuro"] .tabla-pacientes thead {
+  background: #273449;
+}
+
+html[data-tema="oscuro"] .tabla-pacientes th {
+  color: #cbd5e1;
+  border-color: #475569;
+}
+
+html[data-tema="oscuro"] .tabla-pacientes td {
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .tabla-pacientes tbody tr:hover {
+  background: #273449;
+}
+
+html[data-tema="oscuro"] .paciente-celda span {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .tabla-pacientes .paciente-celda .btn-nombre-paciente {
+  color: #60a5fa;
+}
+
+/* BUSCADOR */
+html[data-tema="oscuro"] .barra-busqueda {
+  background: #1e293b;
+  border-color: #475569;
+}
+
+html[data-tema="oscuro"] .barra-busqueda input {
+  background: transparent;
+  color: #f1f5f9;
+}
+
+html[data-tema="oscuro"] .barra-busqueda input::placeholder {
+  color: #94a3b8;
+}
+
+/* FORMULARIOS */
+html[data-tema="oscuro"] .campo label {
+  color: #cbd5e1;
+}
+
+html[data-tema="oscuro"] .campo input,
+html[data-tema="oscuro"] .campo select {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+html[data-tema="oscuro"] .campo input::placeholder {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .campo input:disabled,
+html[data-tema="oscuro"] .campo select:disabled {
+  background: #334155;
+  color: #94a3b8;
+}
+
+/* MODALES */
+html[data-tema="oscuro"] .modal-contenido {
+  background: #1e293b;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .modal-header p {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .modal-cerrar {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .modal-cerrar:hover {
+  background: #475569;
+}
+
+html[data-tema="oscuro"] .btn-cancelar {
+  background: #334155;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .btn-cancelar:hover {
+  background: #475569;
+}
+
+/* HORARIOS */
+html[data-tema="oscuro"] .horario-card {
+  background: #273449;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+
+html[data-tema="oscuro"] .horario-card small {
+  color: #94a3b8;
+}
+
+html[data-tema="oscuro"] .horario-card:hover {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+html[data-tema="oscuro"] .horario-card.horario-seleccionado {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+html[data-tema="oscuro"] .horarios-mensaje {
+  color: #cbd5e1;
+}
+
+/* PESTAÑAS */
+html[data-tema="oscuro"] .pestanas-pacientes {
+  border-color: #334155;
+}
+
+html[data-tema="oscuro"] .pestana-paciente {
+  color: #cbd5e1 !important;
+}
+
+html[data-tema="oscuro"] .pestana-paciente:hover,
+html[data-tema="oscuro"] .pestana-paciente.activa {
+  background: #1e3a5f !important;
+  color: #60a5fa !important;
+  border-color: #334155 !important;
+}
+
+/* GRÁFICAS */
+html[data-tema="oscuro"] .grafica-barras {
+  border-color: #475569;
+}
+
+html[data-tema="oscuro"] .grafica-total,
+html[data-tema="oscuro"] .grafica-etiqueta,
+html[data-tema="oscuro"] .dashboard-leyenda span {
+  color: #cbd5e1;
+}
+
+/* FILTROS */
+html[data-tema="oscuro"] .filtro-activo {
+  background: #1e3a5f;
+  border-color: #1d4ed8;
+  color: #bfdbfe;
+}
+
+/* AVATARES */
+html[data-tema="oscuro"] .avatar,
+html[data-tema="oscuro"] .paciente-avatar {
+  background: #1e3a5f;
+  color: #93c5fd;
+}
+
+/* MENSAJES Y ESTADOS */
+html[data-tema="oscuro"] .sin-resultados,
+html[data-tema="oscuro"] .cargando {
+  color: #94a3b8;
+}
+
+/* TRANSICIÓN */
+body,
+.topbar,
+.menu,
+.panel,
+.dashboard-tarjeta,
+.dashboard-panel,
+.modal-contenido,
+.horario-card {
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
