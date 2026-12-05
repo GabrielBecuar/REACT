@@ -320,3 +320,206 @@
     gap: 8px;
   }
 }
+
+.reporte-icono.morado {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+
+/* ==========================================
+   MODO OSCURO - REPORTES
+========================================== */
+
+html[data-tema="oscuro"] .reportes {
+  color: var(--texto-principal, #e5e7eb);
+}
+
+html[data-tema="oscuro"] .reportes-encabezado h2,
+html[data-tema="oscuro"] .reportes-panel h3,
+html[data-tema="oscuro"] .reporte-info strong,
+html[data-tema="oscuro"] .resumen-porcentaje strong,
+html[data-tema="oscuro"] .resumen-desglose strong {
+  color: #e5e7eb;
+}
+
+html[data-tema="oscuro"] .reportes-encabezado p,
+html[data-tema="oscuro"] .reportes-filtro label,
+html[data-tema="oscuro"] .reporte-info span,
+html[data-tema="oscuro"] .reportes-leyenda span,
+html[data-tema="oscuro"] .grafica-dia small,
+html[data-tema="oscuro"] .resumen-porcentaje span,
+html[data-tema="oscuro"] .resumen-desglose div,
+html[data-tema="oscuro"] .reportes-sin-datos {
+  color: #aebaca;
+}
+
+html[data-tema="oscuro"] .reportes-filtro select {
+  background: #1e293b;
+  border-color: #39465a;
+  color: #e5e7eb;
+}
+
+html[data-tema="oscuro"] .reporte-tarjeta,
+html[data-tema="oscuro"] .reportes-panel {
+  background: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+html[data-tema="oscuro"] .reporte-icono.total {
+  background: #1e3a5f;
+  color: #60a5fa;
+}
+
+html[data-tema="oscuro"] .reporte-icono.pendiente {
+  background: #493716;
+  color: #fbbf24;
+}
+
+html[data-tema="oscuro"] .reporte-icono.completado {
+  background: #16432e;
+  color: #4ade80;
+}
+
+html[data-tema="oscuro"] .reporte-icono.cancelado {
+  background: #4c2028;
+  color: #f87171;
+}
+
+html[data-tema="oscuro"] .reporte-icono.morado {
+  background: #38275f;
+  color: #c4b5fd;
+}
+
+html[data-tema="oscuro"] .grafica-barras {
+  border-color: #39465a;
+}
+
+html[data-tema="oscuro"] .resumen-progreso {
+  background: #334155;
+}
+
+
+/* ==================================
+   CONTROLES Y EXPORTACIÓN
+================================== */
+
+.reportes-controles {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.reportes-exportar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-exportar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-exportar span {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.btn-exportar:hover {
+  transform: translateY(-2px);
+}
+
+.btn-exportar.excel {
+  background: #e5f5eb;
+  color: #168044;
+}
+
+.btn-exportar.excel:hover {
+  background: #ccebd8;
+}
+
+.btn-exportar.pdf {
+  background: #fde9e9;
+  color: #c83c3c;
+}
+
+.btn-exportar.pdf:hover {
+  background: #f8d3d3;
+}
+
+/* ==================================
+   MODO OSCURO
+================================== */
+
+[data-tema="oscuro"] .btn-exportar.excel {
+  background: #183b2a;
+  color: #75d69b;
+}
+
+[data-tema="oscuro"] .btn-exportar.excel:hover {
+  background: #225238;
+}
+
+[data-tema="oscuro"] .btn-exportar.pdf {
+  background: #482626;
+  color: #ff9999;
+}
+
+[data-tema="oscuro"] .btn-exportar.pdf:hover {
+  background: #603232;
+}
+
+/* ==================================
+   DISEÑO RESPONSIVO
+================================== */
+
+@media (max-width: 768px) {
+  .reportes-encabezado {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .reportes-controles {
+    width: 100%;
+    justify-content: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reportes-filtro {
+    width: 100%;
+  }
+
+  .reportes-exportar {
+    width: 100%;
+  }
+
+  .btn-exportar {
+    flex: 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .reportes-exportar {
+    flex-direction: column;
+  }
+
+  .btn-exportar {
+    width: 100%;
+  }
+}

@@ -7,6 +7,7 @@ function Usuarios() {
 
   const [usuarios, setUsuarios] = useState([]);
   const [busqueda, setBusqueda] = useState("");
+  const [filtroRol, setFiltroRol] = useState("todos");
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
   const [exito, setExito] = useState("");
@@ -199,20 +200,50 @@ function Usuarios() {
   };
 
 
-  // BUSCAR USUARIOS
-  const usuariosFiltrados = usuarios.filter(u => {
+// ==================================
+// ROLES DISPONIBLES
+// ==================================
 
-    const texto = busqueda.toLowerCase();
+const rolesDisponibles = [
+  ...new Set(
+    usuarios
+      .map(u => (u.Tipo_Usuario || "").toLowerCase().trim())
+      .filter(Boolean)
+  )
+].sort();
 
-    return (
-      (u.Nombre || "").toLowerCase().includes(texto) ||
-      (u.Apellido || "").toLowerCase().includes(texto) ||
-      (u.Correo || "").toLowerCase().includes(texto) ||
-      (u.Tipo_Usuario || "").toLowerCase().includes(texto) ||
-      (u.Ciudad || "").toLowerCase().includes(texto)
-    );
+// ==================================
+// CONTADORES POR ROL
+// ==================================
 
-  });
+const totalPorRol = (rol) => {
+  return usuarios.filter(
+    u => (u.Tipo_Usuario || "").toLowerCase().trim() === rol
+  ).length;
+};
+
+// ==================================
+// BUSCAR Y FILTRAR USUARIOS
+// ==================================
+
+const usuariosFiltrados = usuarios.filter(u => {
+
+  const texto = busqueda.toLowerCase();
+
+  const coincideBusqueda =
+    (u.Nombre || "").toLowerCase().includes(texto) ||
+    (u.Apellido || "").toLowerCase().includes(texto) ||
+    (u.Correo || "").toLowerCase().includes(texto) ||
+    (u.Tipo_Usuario || "").toLowerCase().includes(texto) ||
+    (u.Ciudad || "").toLowerCase().includes(texto);
+
+  const coincideRol =
+    filtroRol === "todos" ||
+    (u.Tipo_Usuario || "").toLowerCase().trim() === filtroRol;
+
+  return coincideBusqueda && coincideRol;
+
+});
 
 
   // COLOR SEGÚN ROL
@@ -248,7 +279,7 @@ function Usuarios() {
         <div>
           <h2>Usuarios del sistema</h2>
           <p>
-            Administra los doctores y personal de recepción.
+            Administra los usuarios y roles registrados en el sistema.
           </p>
         </div>
 
@@ -312,6 +343,38 @@ function Usuarios() {
           </button>
 
         </div>
+
+
+          {/* FILTROS Y CONTADORES POR ROL */}
+
+          <div className="usuarios-filtros-roles">
+
+            <button
+              type="button"
+              className={`filtro-rol ${filtroRol === "todos" ? "activo" : ""}`}
+              onClick={() => setFiltroRol("todos")}
+            >
+              Todos
+              <span>{usuarios.length}</span>
+            </button>
+
+            {rolesDisponibles.map(rol => (
+
+              <button
+                key={rol}
+                type="button"
+                className={`filtro-rol ${obtenerClaseRol(rol)} ${
+                  filtroRol === rol ? "activo" : ""
+                }`}
+                onClick={() => setFiltroRol(rol)}
+              >
+                {rol.charAt(0).toUpperCase() + rol.slice(1)}
+                <span>{totalPorRol(rol)}</span>
+              </button>
+
+            ))}
+
+          </div>
 
 
         {/* ERROR */}
@@ -535,6 +598,9 @@ function Usuarios() {
                     onChange={e => setTipoUsuario(e.target.value)}
                     required
                   >
+                    <option value="admin">
+                      Administrador
+                    </option>
 
                     <option value="doctor">
                       Doctor
@@ -543,7 +609,6 @@ function Usuarios() {
                     <option value="recepcion">
                       Recepción
                     </option>
-
                   </select>
 
                 </div>

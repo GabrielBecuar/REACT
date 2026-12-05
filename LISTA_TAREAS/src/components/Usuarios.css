@@ -780,3 +780,133 @@ html[data-tema="oscuro"] .btn-cancelar-modal:hover {
     border-color 0.2s ease;
 }
 
+
+/* ==================================
+   FILTROS POR ROL
+================================== */
+
+.usuarios-filtros-roles {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.filtro-rol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 15px;
+  border: 1px solid #e2e4eb;
+  border-radius: 9px;
+  background: #f7f8fc;
+  color: #555b6e;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filtro-rol span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.07);
+  font-size: 12px;
+}
+
+.filtro-rol:hover {
+  border-color: #a99cf5;
+  transform: translateY(-1px);
+}
+
+.filtro-rol.activo {
+  border-color: #7664dc;
+  background: #7664dc;
+  color: #fff;
+}
+
+.filtro-rol.activo span {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+/* Colores de los roles */
+
+.filtro-rol.rol-admin:not(.activo) {
+  background: #f0ebff;
+  color: #7650c9;
+}
+
+.filtro-rol.rol-doctor:not(.activo) {
+  background: #e7f5ed;
+  color: #258052;
+}
+
+.filtro-rol.rol-recepcion:not(.activo) {
+  background: #fff3df;
+  color: #ad741c;
+}
+
+.filtro-rol.rol-default:not(.activo) {
+  background: #eaf0f8;
+  color: #506b91;
+}
+
+/* Modo oscuro */
+
+[data-tema="oscuro"] .filtro-rol {
+  border-color: #3b4050;
+  background: #292e3c;
+  color: #d5d8e2;
+}
+
+[data-tema="oscuro"] .filtro-rol span {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+[data-tema="oscuro"] .filtro-rol.activo {
+  border-color: #7664dc;
+  background: #7664dc;
+  color: #fff;
+}
+
+[data-tema="oscuro"] .filtro-rol.rol-admin:not(.activo) {
+  background: #35294d;
+  color: #c1a5ff;
+}
+
+[data-tema="oscuro"] .filtro-rol.rol-doctor:not(.activo) {
+  background: #203b30;
+  color: #83d5a6;
+}
+
+[data-tema="oscuro"] .filtro-rol.rol-recepcion:not(.activo) {
+  background: #453722;
+  color: #f1c477;
+}
+
+[data-tema="oscuro"] .filtro-rol.rol-default:not(.activo) {
+  background: #29384c;
+  color: #a8c4eb;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .usuarios-filtros-roles {
+    gap: 8px;
+  }
+
+  .filtro-rol {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}
+

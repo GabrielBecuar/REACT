@@ -6,23 +6,35 @@ import './Mensajes.css';
 function Mensajes({ usuario }) {
 
   const [usuarios, setUsuarios] = useState([]);
+  const [conversaciones, setConversaciones] = useState([]);
   const [mensajes, setMensajes] = useState([]);
-  const [vista, setVista] = useState('recibidos');
+
+  const [conversacionSeleccionada, setConversacionSeleccionada] = useState(null);
+
   const [cargando, setCargando] = useState(true);
+  const [cargandoMensajes, setCargandoMensajes] = useState(false);
+
   const [mostrarFormulario, setMostrarFormulario] = useState(false);
 
   const [destinatario, setDestinatario] = useState('');
   const [asunto, setAsunto] = useState('');
   const [contenido, setContenido] = useState('');
 
-  const [mensajeSeleccionado, setMensajeSeleccionado] = useState(null);
+  const [nuevoMensaje, setNuevoMensaje] = useState('');
+
+  const [busqueda, setBusqueda] = useState('');
+
   const [error, setError] = useState('');
   const [exito, setExito] = useState('');
 
   const authUid = usuario?.auth_uid;
 
-  // Obtener usuarios disponibles
+  // ==========================================
+  // USUARIOS
+  // ==========================================
+
   const obtenerUsuarios = async () => {
+
     const { data, error } = await supabase
       .from('Usuarios')
       .select('auth_uid, Nombre, Apellido, Tipo_Usuario, Correo')
@@ -36,34 +48,303 @@ function Mensajes({ usuario }) {
     setUsuarios(data || []);
   };
 
-  // Obtener mensajes recibidos o enviados
-  const obtenerMensajes = async () => {
+  const obtenerNombreUsuario = (uid) => {
+
+    const encontrado = usuarios.find(
+      u => u.auth_uid === uid
+    );
+
+    if (!encontrado) return 'Usuario';
+
+    return `${encontrado.Nombre} ${encontrado.Apellido || ''}`.trim();
+  };
+
+  const obtenerIniciales = (uid) => {
+
+    const nombre = obtenerNombreUsuario(uid);
+
+    return nombre
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(palabra => palabra[0].toUpperCase())
+      .join('');
+  };
+
+  // ==========================================
+  // CONVERSACIONES
+  // ==========================================
+
+  const obtenerConversaciones = async () => {
+
     if (!authUid) return;
 
-    setCargando(true);
+    const { data: conversacionesData, error } = await supabase
+      .from('Conversaciones')
+      .select('*')
+      .or(
+        `participante_1_uid.eq.${authUid},participante_2_uid.eq.${authUid}`
+      );
+
+    if (error) {
+      setError('No fue posible cargar las conversaciones.');
+      setCargando(false);
+      return;
+    }
+
+    const lista = conversacionesData || [];
+
+    if (lista.length === 0) {
+      setConversaciones([]);
+      setCargando(false);
+      return;
+    }
+
+    const ids = lista.map(c => c.id);
+
+    const { data: mensajesData, error: errorMensajes } = await supabase
+      .from('Mensajes')
+      .select('*')
+      .in('conversacion_id', ids)
+      .order('created_at', { ascending: false });
+
+    if (errorMensajes) {
+      setError('No fue posible cargar los mensajes.');
+      setCargando(false);
+      return;
+    }
+
+    const mensajesLista = mensajesData || [];
+
+    const conversacionesConInfo = lista.map(conversacion => {
+
+      const mensajesConversacion = mensajesLista.filter(
+        m => m.conversacion_id === conversacion.id
+      );
+
+      const ultimoMensaje = mensajesConversacion[0] || null;
+
+      const noLeidos = mensajesConversacion.filter(
+        m =>
+          m.destinatario_uid === authUid &&
+          !m.leido
+      ).length;
+
+      return {
+        ...conversacion,
+        ultimoMensaje,
+        noLeidos,
+        ultimaActividad: ultimoMensaje?.created_at || conversacion.created_at
+      };
+
+    });
+
+    conversacionesConInfo.sort(
+      (a, b) =>
+        new Date(b.ultimaActividad) - new Date(a.ultimaActividad)
+    );
+
+    setConversaciones(conversacionesConInfo);
+    setCargando(false);
+  };
+
+  // ==========================================
+  // HISTORIAL DE MENSAJES
+  // ==========================================
+
+  const obtenerMensajes = async (conversacionId) => {
+
+    if (!conversacionId) return;
+
+    setCargandoMensajes(true);
 
     const { data, error } = await supabase
       .from('Mensajes')
       .select('*')
-      .order('created_at', { ascending: false });
+      .eq('conversacion_id', conversacionId)
+      .order('created_at', { ascending: true });
 
     if (error) {
-      setError('No fue posible cargar los mensajes.');
-      setMensajes([]);
-    } else {
-      setMensajes(data || []);
+      setError('No fue posible cargar el historial.');
+      setCargandoMensajes(false);
+      return;
     }
 
-    setCargando(false);
+    const lista = data || [];
+
+    setMensajes(lista);
+
+    const idsNoLeidos = lista
+      .filter(
+        m =>
+          m.destinatario_uid === authUid &&
+          !m.leido
+      )
+      .map(m => m.id);
+
+    if (idsNoLeidos.length > 0) {
+
+      const { error: errorLectura } = await supabase
+        .from('Mensajes')
+        .update({ leido: true })
+        .in('id', idsNoLeidos)
+        .eq('destinatario_uid', authUid);
+
+      if (!errorLectura) {
+        setMensajes(actuales =>
+          actuales.map(m =>
+            idsNoLeidos.includes(m.id)
+              ? { ...m, leido: true }
+              : m
+          )
+        );
+
+        obtenerConversaciones();
+      }
+    }
+
+    setCargandoMensajes(false);
   };
 
+  // ==========================================
+  // INICIALIZACIÓN
+  // ==========================================
+
   useEffect(() => {
+
+    if (!authUid) return;
+
     obtenerUsuarios();
-    obtenerMensajes();
+    obtenerConversaciones();
+
   }, [authUid]);
 
-  // Enviar mensaje
-  const enviarMensaje = async (e) => {
+  // ==========================================
+  // REALTIME: MENSAJES RECIBIDOS
+  // ==========================================
+
+  useEffect(() => {
+
+    if (!authUid) return;
+
+    const canal = supabase
+      .channel(`mensajes-recibidos-${authUid}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'Mensajes',
+          filter: `destinatario_uid=eq.${authUid}`
+        },
+        () => {
+          obtenerConversaciones();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(canal);
+    };
+
+  }, [authUid]);
+
+  // ==========================================
+  // REALTIME: CONVERSACIÓN ACTIVA
+  // ==========================================
+
+  useEffect(() => {
+
+    if (!conversacionSeleccionada?.id) return;
+
+    const canal = supabase
+      .channel(`conversacion-${conversacionSeleccionada.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'Mensajes',
+          filter: `conversacion_id=eq.${conversacionSeleccionada.id}`
+        },
+        () => {
+          obtenerMensajes(conversacionSeleccionada.id);
+          obtenerConversaciones();
+        }
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(canal);
+    };
+
+  }, [conversacionSeleccionada?.id]);
+
+  // ==========================================
+  // ABRIR CONVERSACIÓN
+  // ==========================================
+
+  const abrirConversacion = (conversacion) => {
+
+    setConversacionSeleccionada(conversacion);
+
+    setMostrarFormulario(false);
+    setError('');
+    setExito('');
+
+    obtenerMensajes(conversacion.id);
+  };
+
+  // ==========================================
+  // CREAR O RECUPERAR CONVERSACIÓN
+  // ==========================================
+
+  const obtenerOCrearConversacion = async (uidDestino, asuntoNuevo) => {
+
+    const participante1 = authUid < uidDestino
+      ? authUid
+      : uidDestino;
+
+    const participante2 = authUid < uidDestino
+      ? uidDestino
+      : authUid;
+
+    const { data: existente, error: errorBusqueda } = await supabase
+      .from('Conversaciones')
+      .select('*')
+      .eq('participante_1_uid', participante1)
+      .eq('participante_2_uid', participante2)
+      .maybeSingle();
+
+    if (errorBusqueda) {
+      throw new Error('No fue posible consultar la conversación.');
+    }
+
+    if (existente) return existente;
+
+    const { data: nueva, error: errorCrear } = await supabase
+      .from('Conversaciones')
+      .insert({
+        participante_1_uid: participante1,
+        participante_2_uid: participante2,
+        asunto: asuntoNuevo
+      })
+      .select()
+      .single();
+
+    if (errorCrear) {
+      throw new Error('No fue posible crear la conversación.');
+    }
+
+    return nueva;
+  };
+
+  // ==========================================
+  // NUEVA CONVERSACIÓN
+  // ==========================================
+
+  const iniciarConversacion = async (e) => {
+
     e.preventDefault();
 
     setError('');
@@ -74,73 +355,124 @@ function Mensajes({ usuario }) {
       return;
     }
 
+    try {
+
+      const conversacion = await obtenerOCrearConversacion(
+        destinatario,
+        asunto.trim()
+      );
+
+      const { error: errorEnvio } = await supabase
+        .from('Mensajes')
+        .insert({
+          conversacion_id: conversacion.id,
+          remitente_uid: authUid,
+          destinatario_uid: destinatario,
+          asunto: asunto.trim(),
+          contenido: contenido.trim()
+        });
+
+      if (errorEnvio) {
+        throw new Error('No fue posible enviar el mensaje.');
+      }
+
+      setDestinatario('');
+      setAsunto('');
+      setContenido('');
+      setMostrarFormulario(false);
+
+      await obtenerConversaciones();
+
+      setConversacionSeleccionada(conversacion);
+      await obtenerMensajes(conversacion.id);
+
+      setExito('Mensaje enviado correctamente.');
+
+    } catch (error) {
+
+      setError(error.message);
+
+    }
+  };
+
+  // ==========================================
+  // RESPONDER CONVERSACIÓN
+  // ==========================================
+
+  const enviarRespuesta = async (e) => {
+
+    e.preventDefault();
+
+    if (!nuevoMensaje.trim() || !conversacionSeleccionada) {
+      return;
+    }
+
+    setError('');
+
+    const destinatarioUid =
+      conversacionSeleccionada.participante_1_uid === authUid
+        ? conversacionSeleccionada.participante_2_uid
+        : conversacionSeleccionada.participante_1_uid;
+
     const { error } = await supabase
       .from('Mensajes')
       .insert({
+        conversacion_id: conversacionSeleccionada.id,
         remitente_uid: authUid,
-        destinatario_uid: destinatario,
-        asunto: asunto.trim(),
-        contenido: contenido.trim()
+        destinatario_uid: destinatarioUid,
+        asunto: conversacionSeleccionada.asunto,
+        contenido: nuevoMensaje.trim()
       });
 
     if (error) {
-      setError('No fue posible enviar el mensaje.');
+      setError('No fue posible enviar la respuesta.');
       return;
     }
 
-    setExito('Mensaje enviado correctamente.');
-    setDestinatario('');
-    setAsunto('');
-    setContenido('');
-    setMostrarFormulario(false);
+    setNuevoMensaje('');
 
-    obtenerMensajes();
+    await obtenerMensajes(conversacionSeleccionada.id);
+    await obtenerConversaciones();
   };
 
-  // Marcar mensaje como leído
-  const marcarComoLeido = async (mensaje) => {
-    setMensajeSeleccionado(mensaje);
+  // ==========================================
+  // FILTRO DE CONVERSACIONES
+  // ==========================================
 
-    if (mensaje.destinatario_uid !== authUid || mensaje.leido) {
-      return;
-    }
+  const conversacionesFiltradas = conversaciones.filter(c => {
 
-    const { error } = await supabase
-      .from('Mensajes')
-      .update({ leido: true })
-      .eq('id', mensaje.id);
+    const otroParticipante =
+      c.participante_1_uid === authUid
+        ? c.participante_2_uid
+        : c.participante_1_uid;
 
-    if (!error) {
-      obtenerMensajes();
-    }
-  };
+    const nombre = obtenerNombreUsuario(otroParticipante);
 
-  const mensajesFiltrados = mensajes.filter(mensaje => {
-    if (vista === 'recibidos') {
-      return mensaje.destinatario_uid === authUid;
-    }
+    return (
+      nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
+      (c.asunto || '').toLowerCase().includes(busqueda.toLowerCase()) ||
+      (c.ultimoMensaje?.contenido || '')
+        .toLowerCase()
+        .includes(busqueda.toLowerCase())
+    );
 
-    return mensaje.remitente_uid === authUid;
   });
 
-  const mensajesNoLeidos = mensajes.filter(
-    mensaje =>
-      mensaje.destinatario_uid === authUid &&
-      !mensaje.leido
-  ).length;
+  const totalNoLeidos = conversaciones.reduce(
+    (total, c) => total + c.noLeidos,
+    0
+  );
 
-  const obtenerNombreUsuario = (uid) => {
-    const encontrado = usuarios.find(u => u.auth_uid === uid);
-
-    if (!encontrado) return 'Usuario';
-
-    return `${encontrado.Nombre} ${encontrado.Apellido || ''}`.trim();
-  };
+  // ==========================================
+  // INTERFAZ
+  // ==========================================
 
   return (
+
     <section className="mensajes">
 
       <div className="mensajes-encabezado">
+
         <div>
           <h2>Mensajes</h2>
           <p>Comunicación interna de Clínica Integral.</p>
@@ -149,79 +481,171 @@ function Mensajes({ usuario }) {
         <button
           className="btn-nuevo-mensaje"
           onClick={() => {
+            setMostrarFormulario(true);
+            setConversacionSeleccionada(null);
             setError('');
             setExito('');
-            setMostrarFormulario(true);
-            setMensajeSeleccionado(null);
           }}
         >
           + Nuevo mensaje
         </button>
+
       </div>
 
-      {error && <div className="mensajes-alerta error">{error}</div>}
-      {exito && <div className="mensajes-alerta exito">{exito}</div>}
+      {error && (
+        <div className="mensajes-alerta error">{error}</div>
+      )}
 
-      <div className="mensajes-contenedor">
+      {exito && (
+        <div className="mensajes-alerta exito">{exito}</div>
+      )}
 
-        <aside className="mensajes-menu">
+      <div className="mensajes-chat">
 
-          <button
-            className={vista === 'recibidos' ? 'activo' : ''}
-            onClick={() => {
-              setVista('recibidos');
-              setMensajeSeleccionado(null);
-            }}
-          >
-            <span>✉</span>
-            Recibidos
-            {mensajesNoLeidos > 0 && (
-              <strong>{mensajesNoLeidos}</strong>
+        {/* LISTA DE CONVERSACIONES */}
+
+        <aside className="mensajes-sidebar">
+
+          <div className="mensajes-sidebar-encabezado">
+            <h3>Conversaciones</h3>
+
+            {totalNoLeidos > 0 && (
+              <span>{totalNoLeidos}</span>
             )}
-          </button>
+          </div>
 
-          <button
-            className={vista === 'enviados' ? 'activo' : ''}
-            onClick={() => {
-              setVista('enviados');
-              setMensajeSeleccionado(null);
-            }}
-          >
-            <span>↗</span>
-            Enviados
-          </button>
+          <div className="mensajes-busqueda">
+            <input
+              type="text"
+              placeholder="Buscar conversación..."
+              value={busqueda}
+              onChange={e => setBusqueda(e.target.value)}
+            />
+          </div>
+
+          <div className="mensajes-conversaciones">
+
+            {cargando ? (
+
+              <div className="mensajes-vacio">
+                Cargando conversaciones...
+              </div>
+
+            ) : conversacionesFiltradas.length === 0 ? (
+
+              <div className="mensajes-vacio">
+                <strong>No hay conversaciones</strong>
+                <p>Inicia una conversación nueva.</p>
+              </div>
+
+            ) : (
+
+              conversacionesFiltradas.map(c => {
+
+                const otroParticipante =
+                  c.participante_1_uid === authUid
+                    ? c.participante_2_uid
+                    : c.participante_1_uid;
+
+                return (
+
+                  <button
+                    key={c.id}
+                    className={`conversacion-item ${
+                      conversacionSeleccionada?.id === c.id
+                        ? 'seleccionada'
+                        : ''
+                    }`}
+                    onClick={() => abrirConversacion(c)}
+                  >
+
+                    <div className="conversacion-avatar">
+                      {obtenerIniciales(otroParticipante)}
+                    </div>
+
+                    <div className="conversacion-info">
+
+                      <div className="conversacion-info-superior">
+                        <strong>
+                          {obtenerNombreUsuario(otroParticipante)}
+                        </strong>
+
+                        {c.ultimaActividad && (
+                          <span>
+                            {new Date(c.ultimaActividad)
+                              .toLocaleDateString('es-MX')}
+                          </span>
+                        )}
+                      </div>
+
+                      <span className="conversacion-asunto">
+                        {c.asunto}
+                      </span>
+
+                      <div className="conversacion-info-inferior">
+
+                        <p>
+                          {c.ultimoMensaje?.contenido ||
+                            'Inicia la conversación'}
+                        </p>
+
+                        {c.noLeidos > 0 && (
+                          <strong className="conversacion-no-leidos">
+                            {c.noLeidos}
+                          </strong>
+                        )}
+
+                      </div>
+
+                    </div>
+
+                  </button>
+
+                );
+
+              })
+
+            )}
+
+          </div>
 
         </aside>
 
-        <div className="mensajes-listado">
+        {/* ÁREA PRINCIPAL */}
+
+        <main className="mensajes-chat-principal">
 
           {mostrarFormulario ? (
 
             <form
               className="mensaje-formulario"
-              onSubmit={enviarMensaje}
+              onSubmit={iniciarConversacion}
             >
 
-              <h3>Redactar mensaje</h3>
+              <h3>Nuevo mensaje</h3>
 
               <label>Destinatario</label>
+
               <select
                 value={destinatario}
                 onChange={e => setDestinatario(e.target.value)}
                 required
               >
+
                 <option value="">Selecciona un usuario</option>
 
                 {usuarios
-                  .filter(u => u.auth_uid !== authUid)
+                  .filter(u => u.auth_uid && u.auth_uid !== authUid)
                   .map(u => (
                     <option key={u.auth_uid} value={u.auth_uid}>
                       {u.Nombre} {u.Apellido} - {u.Tipo_Usuario}
                     </option>
                   ))}
+
               </select>
 
               <label>Asunto</label>
+
               <input
                 type="text"
                 value={asunto}
@@ -232,6 +656,7 @@ function Mensajes({ usuario }) {
               />
 
               <label>Mensaje</label>
+
               <textarea
                 value={contenido}
                 onChange={e => setContenido(e.target.value)}
@@ -241,128 +666,156 @@ function Mensajes({ usuario }) {
               />
 
               <div className="mensaje-acciones">
-                <button type="button" onClick={() => {
-                  setMostrarFormulario(false);
-                  setError('');
-                }}>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMostrarFormulario(false);
+                    setError('');
+                  }}
+                >
                   Cancelar
                 </button>
 
                 <button type="submit">
                   Enviar mensaje
                 </button>
+
               </div>
 
             </form>
 
-          ) : mensajeSeleccionado ? (
+          ) : conversacionSeleccionada ? (
 
-            <div className="mensaje-detalle">
+            <>
 
-              <button
-                className="btn-volver-mensajes"
-                onClick={() => setMensajeSeleccionado(null)}
-              >
-                ← Volver
-              </button>
+              <div className="chat-encabezado">
 
-              <h3>{mensajeSeleccionado.asunto}</h3>
+                <div className="conversacion-avatar">
+                  {obtenerIniciales(
+                    conversacionSeleccionada.participante_1_uid === authUid
+                      ? conversacionSeleccionada.participante_2_uid
+                      : conversacionSeleccionada.participante_1_uid
+                  )}
+                </div>
 
-              <p>
-                <strong>De:</strong>{' '}
-                {obtenerNombreUsuario(mensajeSeleccionado.remitente_uid)}
-              </p>
+                <div>
+                  <strong>
+                    {obtenerNombreUsuario(
+                      conversacionSeleccionada.participante_1_uid === authUid
+                        ? conversacionSeleccionada.participante_2_uid
+                        : conversacionSeleccionada.participante_1_uid
+                    )}
+                  </strong>
 
-              <p>
-                <strong>Para:</strong>{' '}
-                {obtenerNombreUsuario(mensajeSeleccionado.destinatario_uid)}
-              </p>
+                  <span>{conversacionSeleccionada.asunto}</span>
+                </div>
 
-              <p>
-                <strong>Fecha:</strong>{' '}
-                {new Date(mensajeSeleccionado.created_at).toLocaleString('es-MX')}
-              </p>
-
-              <div className="mensaje-detalle-contenido">
-                {mensajeSeleccionado.contenido}
               </div>
 
-            </div>
+              <div className="chat-mensajes">
 
-          ) : cargando ? (
+                {cargandoMensajes ? (
 
-            <div className="mensajes-vacio">
-              Cargando mensajes...
-            </div>
+                  <div className="mensajes-vacio">
+                    Cargando mensajes...
+                  </div>
 
-          ) : mensajesFiltrados.length === 0 ? (
+                ) : mensajes.length === 0 ? (
 
-            <div className="mensajes-vacio">
-              <span>✉</span>
-              <strong>No hay mensajes</strong>
-              <p>
-                {vista === 'recibidos'
-                  ? 'Todavía no has recibido mensajes.'
-                  : 'Todavía no has enviado mensajes.'}
-              </p>
-            </div>
+                  <div className="mensajes-vacio">
+                    Todavía no hay mensajes.
+                  </div>
+
+                ) : (
+
+                  mensajes.map(m => (
+
+                    <div
+                      key={m.id}
+                      className={`chat-mensaje ${
+                        m.remitente_uid === authUid
+                          ? 'propio'
+                          : 'recibido'
+                      }`}
+                    >
+
+                      <div className="chat-mensaje-contenido">
+                        {m.contenido}
+                      </div>
+
+                      <span>
+                        {new Date(m.created_at).toLocaleTimeString(
+                          'es-MX',
+                          {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                          }
+                        )}
+                      </span>
+
+                    </div>
+
+                  ))
+
+                )}
+
+              </div>
+
+              <form
+                className="chat-escribir"
+                onSubmit={enviarRespuesta}
+              >
+
+                <textarea
+                  value={nuevoMensaje}
+                  onChange={e => setNuevoMensaje(e.target.value)}
+                  placeholder="Escribe un mensaje..."
+                  rows={2}
+                />
+
+                <button
+                  type="submit"
+                  disabled={!nuevoMensaje.trim()}
+                >
+                  Enviar
+                </button>
+
+              </form>
+
+            </>
 
           ) : (
 
-            <div className="mensajes-items">
+            <div className="mensajes-bienvenida">
 
-              {mensajesFiltrados.map(mensaje => (
+              <div className="mensajes-bienvenida-icono">✉</div>
 
-                <button
-                  key={mensaje.id}
-                  className={`mensaje-item ${
-                    !mensaje.leido && mensaje.destinatario_uid === authUid
-                      ? 'no-leido'
-                      : ''
-                  }`}
-                  onClick={() => marcarComoLeido(mensaje)}
-                >
+              <h3>Tu espacio de comunicación</h3>
 
-                  <div className="mensaje-item-info">
+              <p>
+                Selecciona una conversación para ver los mensajes
+                o inicia una nueva conversación.
+              </p>
 
-                    <strong>
-                      {vista === 'recibidos'
-                        ? obtenerNombreUsuario(mensaje.remitente_uid)
-                        : obtenerNombreUsuario(mensaje.destinatario_uid)}
-                    </strong>
-
-                    <span>
-                      {new Date(mensaje.created_at).toLocaleDateString('es-MX')}
-                    </span>
-
-                  </div>
-
-                  <strong className="mensaje-item-asunto">
-                    {mensaje.asunto}
-                  </strong>
-
-                  <p>
-                    {mensaje.contenido}
-                  </p>
-
-                  {!mensaje.leido && mensaje.destinatario_uid === authUid && (
-                    <span className="mensaje-etiqueta">Nuevo</span>
-                  )}
-
-                </button>
-
-              ))}
+              <button
+                onClick={() => setMostrarFormulario(true)}
+              >
+                Nuevo mensaje
+              </button>
 
             </div>
 
           )}
 
-        </div>
+        </main>
 
       </div>
 
     </section>
+
   );
+
 }
 
 export default Mensajes;

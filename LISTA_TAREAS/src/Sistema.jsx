@@ -914,32 +914,37 @@ const seleccionarTema = (nuevoTema) => {
             </button>
           )}
 
+          
           {/* MÓDULOS DEL DOCTOR */}
-          {rolUsuario === "doctor" && (
-            <>
-              <button
-                className={vista === "reportes" && rolUsuario === "doctor" && (
-                  <Reportes pacientes={pacientes} />
-                )}
-              >
-                <span>▤</span>
-                Reportes
-              </button>
 
-              <button
-                className={vista === "mensajes" ? "menu-activo" : ""}
-                onClick={() => {
-                  setVista("mensajes");
-                  setMostrarFormulario(false);
-                  limpiarFormulario();
-                }}
-              >
-                <span>✉</span>
-                Mensajes
-              </button>
+                        
+            {/* REPORTES: TODOS LOS ROLES */}
+            <button
+              className={vista === "reportes" ? "menu-activo" : ""}
+              onClick={() => {
+                setVista("reportes");
+                setMostrarFormulario(false);
+                limpiarFormulario();
+              }}
+            >
+              <span>▤</span>
+              Reportes
+            </button>
 
-            </>
-          )}
+            {/* MENSAJES: TODOS LOS ROLES */}
+            <button
+              className={vista === "mensajes" ? "menu-activo" : ""}
+              onClick={() => {
+                setVista("mensajes");
+                setMostrarFormulario(false);
+                limpiarFormulario();
+              }}
+            >
+              <span>✉</span>
+              Mensajes
+            </button>
+
+
           {/* CONFIGURACIÓN: TODOS LOS ROLES */}
 
           <button
@@ -1470,28 +1475,18 @@ const seleccionarTema = (nuevoTema) => {
         )}
 
 
-{/* VISTA REPORTES */}
+{/* VISTA REPORTES: TODOS LOS ROLES */}
 
-{vista === "reportes" && rolUsuario === "doctor" && (
-  <section className="panel">
-    <div className="panel-titulo">
-      <div>
-        <h2>Mis reportes</h2>
-        <p>Consulta estadísticas de tus citas y pacientes.</p>
-      </div>
-    </div>
-
-    <div className="dashboard-vacio">
-      <span>▤</span>
-      <Reportes pacientes={pacientes} />
-      <p>Aquí podrás consultar tus reportes de actividad.</p>
-    </div>
-  </section>
+{vista === "reportes" && (
+  <Reportes
+    pacientes={pacientes}
+    usuario={usuario}
+  />
 )}
 
 {/* VISTA MENSAJES */}
 
-{vista === "mensajes" && rolUsuario === "doctor" && (
+{vista === "mensajes" && (
   <section className="panel">
     <div className="panel-titulo">
       <div>
