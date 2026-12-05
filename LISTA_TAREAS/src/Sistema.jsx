@@ -5,6 +5,8 @@ import Usuarios from './components/Usuarios.jsx';
 import DetalleConsulta from './components/DetalleConsulta.jsx';
 import Disponibilidad from './components/Disponibilidad.jsx';
 import MiPerfil from './components/MiPerfil.jsx';
+import Reportes from './components/Reportes.jsx';
+import Mensajes from './components/Mensajes.jsx';
 import './App.css';
 
 const horariosCita = [
@@ -916,12 +918,9 @@ const seleccionarTema = (nuevoTema) => {
           {rolUsuario === "doctor" && (
             <>
               <button
-                className={vista === "reportes" ? "menu-activo" : ""}
-                onClick={() => {
-                  setVista("reportes");
-                  setMostrarFormulario(false);
-                  limpiarFormulario();
-                }}
+                className={vista === "reportes" && rolUsuario === "doctor" && (
+                  <Reportes pacientes={pacientes} />
+                )}
               >
                 <span>▤</span>
                 Reportes
@@ -1484,7 +1483,7 @@ const seleccionarTema = (nuevoTema) => {
 
     <div className="dashboard-vacio">
       <span>▤</span>
-      <strong>Próximamente</strong>
+      <Reportes pacientes={pacientes} />
       <p>Aquí podrás consultar tus reportes de actividad.</p>
     </div>
   </section>
@@ -1503,7 +1502,7 @@ const seleccionarTema = (nuevoTema) => {
 
     <div className="dashboard-vacio">
       <span>✉</span>
-      <strong>Próximamente</strong>
+      <Mensajes usuario={usuario} />
       <p>Aquí podrás consultar y enviar mensajes.</p>
     </div>
   </section>
